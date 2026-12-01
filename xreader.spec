@@ -1,13 +1,13 @@
 Summary:	Simple document viewer
 Summary(pl.UTF-8):	Prosta przeglądarka dokumentów
 Name:		xreader
-Version:	4.6.5
+Version:	4.6.12
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/xreader/tags
 Source0:	https://github.com/linuxmint/xreader/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	c64d4a164fb66d988aa244632baefd01
+# Source0-md5:	d597ed562f70db0383defca642841da5
 # remove when we get kpathsea.pc in texlive
 Patch0:		%{name}-kpathsea-no-pc.patch
 Patch1:		%{name}-doc.patch
@@ -45,12 +45,13 @@ BuildRequires:	zlib-devel
 Requires(post,postun):	desktop-file-utils
 Requires(post,postun):	glib2 >= 1:2.38.0
 Requires(post,postun):	gtk-update-icon-cache
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Requires:	gsettings-desktop-schemas
 Requires:	hicolor-icon-theme
-Requires:	libarchive >= 3.6.0
+Requires:	libarchive%{?_isa} >= 3.6.0
 Requires:	shared-mime-info
-Requires:	xapps >= 2.5.0
+Requires:	xapps%{?_isa} >= 2.5.0
+Obsoletes:	xreader-backend-epub < 4.6.6
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -66,10 +67,10 @@ PostScript.
 Summary:	X-Apps Document Reader shared libraries
 Summary(pl.UTF-8):	Biblioteki współdzielone X-Apps Document Reader
 Group:		X11/Libraries
-Requires:	cairo >= 1.14.0
-Requires:	glib2 >= 1:2.36.0
-Requires:	gtk+3 >= 3.14.0
-Requires:	gtk-webkit4.1 >= 2.34
+Requires:	cairo%{?_isa} >= 1.14.0
+Requires:	glib2%{?_isa} >= 1:2.36.0
+Requires:	gtk+3%{?_isa} >= 3.14.0
+Requires:	gtk-webkit4.1%{?_isa} >= 2.34
 
 %description libs
 X-Apps Document Reader shared libraries.
@@ -81,9 +82,9 @@ Biblioteki współdzielone X-Apps Document Reader.
 Summary:	Header files for X-Apps Document Reader
 Summary(pl.UTF-8):	Pliki nagłówkowe bibliotek X-Apps Document Reader
 Group:		X11/Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.36.0
-Requires:	gtk+3-devel >= 3.14.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.36.0
+Requires:	gtk+3-devel%{?_isa} >= 3.14.0
 
 %description devel
 Header files for X-Apps Document Reader.
@@ -107,8 +108,8 @@ Dokumentacja API bibliotek X-Apps Document Reader.
 Summary:	View DJVu documents with X-Apps Document Reader
 Summary(pl.UTF-8):	Przeglądanie dokumentów DjVu w przeglądarce X-Apps Document Reader
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	djvulibre >= 3.5.17
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	djvulibre%{?_isa} >= 3.5.17
 
 %description backend-djvu
 View DJVu documents with X-Apps Document Reader.
@@ -120,8 +121,8 @@ Przeglądanie dokumentów DjVu w przeglądarce X-Apps Document Reader.
 Summary:	View DVI documents with X-Apps Document Reader
 Summary(pl.UTF-8):	Przeglądanie dokumentów DVI w przeglądarce X-Apps Document Reader
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	libspectre >= 0.2.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libspectre%{?_isa} >= 0.2.0
 
 %description backend-dvi
 View DVI documents with X-Apps Document Reader.
@@ -129,26 +130,12 @@ View DVI documents with X-Apps Document Reader.
 %description backend-dvi -l pl.UTF-8
 Przeglądanie dokumentów DVI w przeglądarce X-Apps Document Reader.
 
-%package backend-epub
-Summary:	View ePub documents with X-Apps Document Reader
-Summary(pl.UTF-8):	Przeglądanie dokumentów ePub w przeglądarce X-Apps Document Reader
-Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	libxml2 >= 1:2.5.0
-Requires:	MathJax-base
-
-%description backend-epub
-View ePub documents with X-Apps Document Reader.
-
-%description backend-epub -l pl.UTF-8
-Przeglądanie dokumentów ePub w przeglądarce X-Apps Document Reader.
-
 %package backend-pdf
 Summary:	View PDF documents with X-Apps Document Reader
 Summary(pl.UTF-8):	Przeglądanie dokumentów PDF w przeglądarce X-Apps Document Reader
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	poppler-glib >= 0.22.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	poppler-glib%{?_isa} >= 0.22.0
 
 %description backend-pdf
 View PDF documents with X-Apps Document Reader.
@@ -160,8 +147,8 @@ Przeglądanie dokumentów PDF w przeglądarce X-Apps Document Reader.
 Summary:	View PostScript documents with X-Apps Document Reader
 Summary(pl.UTF-8):	Przeglądanie dokumentów PostScript w przeglądarce X-Apps Document Reader
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	libspectre >= 0.2.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libspectre%{?_isa} >= 0.2.0
 
 %description backend-ps
 View PostScript documents with X-Apps Document Reader.
@@ -174,8 +161,8 @@ Reader.
 Summary:	View XPS documents with X-Apps Document Reader
 Summary(pl.UTF-8):	Przeglądanie dokumentów XPS w przeglądarce X-Apps Document Reader
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	libgxps >= 0.2.1
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libgxps%{?_isa} >= 0.2.1
 
 %description backend-xps
 View XPS documents with X-Apps Document Reader.
@@ -199,7 +186,6 @@ Przeglądanie dokumentów XPS w przeglądarce X-Apps Document Reader.
 	-Dhelp_files=true \
 	-Dintrospection=true \
 	-Dpixbuf=true \
-	-Dmathjax-directory=%{_datadir}/MathJax \
 	-Dt1lib=true
 
 %meson_build
@@ -291,11 +277,6 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %{_libdir}/xreader/3/backends/libdvidocument.so
 %{_libdir}/xreader/3/backends/dvidocument.xreader-backend
-
-%files backend-epub
-%defattr(644,root,root,755)
-%{_libdir}/xreader/3/backends/libepubdocument.so
-%{_libdir}/xreader/3/backends/epubdocument.xreader-backend
 
 %files backend-pdf
 %defattr(644,root,root,755)
